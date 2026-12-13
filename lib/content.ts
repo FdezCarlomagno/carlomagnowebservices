@@ -27,6 +27,15 @@ export type Project = {
   images?: string[]
 }
 
+export type RockNote = {
+  button: string
+  title: string
+  body: string
+  hintPointer: string
+  hintTouch: string
+  close: string
+}
+
 export type Chapter = {
   title: string
   body: string
@@ -38,7 +47,15 @@ export type Milestone = { when: string; title: string; body: string }
 export type Content = {
   meta: { title: string; description: string; ogAlt: string }
   nav: { work: string; journey: string; contact: string; switchTo: string; switchLabel: string; skip: string }
-  hero: { role: string; line: string; location: string; localTime: string; rockCaption: string; scroll: string }
+  hero: {
+    role: string
+    line: string
+    location: string
+    localTime: string
+    rockNote: RockNote
+    scroll: string
+  }
+  loader: { label: string; stages: [string, string, string] }
   intro: { heading: string; statement: string; aside: string; photoAlt: string }
   now: { heading: string; lede: string; prsLabel: string; chapters: Chapter[] }
   journey: { heading: string; milestones: Milestone[] }
@@ -99,9 +116,19 @@ const en: Content = {
     line: "I design and build product interfaces for complex workflows. Right now: AI-assisted diagnostics for veterinarians at diagnoVET.",
     location: "Tandil, Argentina",
     localTime: "local time",
-    rockCaption:
-      "La Piedra Movediza, Tandil. Move the cursor or tap to push it.",
+    rockNote: {
+      button: "What's this rock?",
+      title: "La Piedra Movediza, Tandil",
+      body: "I'm from Tandil, Argentina. For centuries this boulder rocked on the edge of a hill without falling, until 1912. A replica stands there today. It's a fitting image for my work: complex systems that still feel balanced and easy to use.",
+      hintPointer: "Move the cursor to push it. The grass moves out of your way.",
+      hintTouch: "Swipe across the screen to push it, or tap.",
+      close: "Close",
+    },
     scroll: "Scroll to read more",
+  },
+  loader: {
+    label: "Loading Valentín F. Carlomagno's portfolio",
+    stages: ["Carving the granite", "Growing the grass", "Balancing the stone"],
   },
   intro: {
     heading: "About",
@@ -288,9 +315,19 @@ const es: Content = {
     line: "Diseño y construyo interfaces de producto para flujos complejos. Hoy: diagnóstico asistido por IA para veterinarios en diagnoVET.",
     location: "Tandil, Argentina",
     localTime: "hora local",
-    rockCaption:
-      "La Piedra Movediza, Tandil. Mové el cursor o tocá para empujarla.",
+    rockNote: {
+      button: "¿Qué es esta piedra?",
+      title: "La Piedra Movediza, Tandil",
+      body: "Soy de Tandil. Durante siglos esta roca se meció sobre el borde del cerro sin caerse, hasta 1912. Hoy hay una réplica en el mismo lugar. Es una buena imagen de lo que hago: sistemas complejos que igual se sienten en equilibrio y fáciles de usar.",
+      hintPointer: "Mové el cursor para empujarla. El pasto se aparta a tu paso.",
+      hintTouch: "Deslizá el dedo por la pantalla para empujarla, o tocá.",
+      close: "Cerrar",
+    },
     scroll: "Bajá para seguir leyendo",
+  },
+  loader: {
+    label: "Cargando el portafolio de Valentín F. Carlomagno",
+    stages: ["Tallando el granito", "Haciendo crecer el pasto", "Equilibrando la piedra"],
   },
   intro: {
     heading: "Sobre mí",

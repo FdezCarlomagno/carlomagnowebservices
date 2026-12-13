@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server"
 import type { Locale } from "@/i18n/routing"
 import { getContent } from "@/lib/content"
 import SceneMount from "@/components/three/SceneMount"
+import Preloader from "@/components/motion/Preloader"
 import Nav from "@/components/sections/Nav"
 import Hero from "@/components/sections/Hero"
 import About from "@/components/sections/About"
@@ -19,6 +20,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
+      <Preloader copy={c.loader} />
       <SceneMount />
       <Nav c={c} locale={locale} />
       <Hero c={c} locale={locale} />

@@ -402,6 +402,7 @@ function Grass({
 
   // Wind, and blades part around the pointer for a couple of seconds after it moves.
   useFrame((state) => {
+    if (rig.loaded < 1) rig.loaded = 1
     const u = (grass.material as THREE.Material).userData.uniforms
     u.uTime.value = state.clock.elapsedTime
     const recent = !rig.reducedMotion && performance.now() - rig.pointerAt < 2500
@@ -422,6 +423,7 @@ function Movediza({ quality }: { quality: Quality }) {
   const group = useRef<THREE.Group>(null)
   const pivot = useRef<THREE.Group>(null)
   const phys = useRef({ theta: 0, omega: 0, yaw: 0, tiltX: 0 })
+  const lastBump = useRef(0)
   const { viewport, size } = useThree()
 
   const rockGeo = useMemo(() => buildRock(quality === "high" ? 72 : 36), [quality])
@@ -448,27 +450,35 @@ function Movediza({ quality }: { quality: Quality }) {
   }, [])
 
   // The stone drops onto the hill on first load, then rocks from the impact.
+  // It waits above the frame until the preloader lifts, so the drop is the first thing you see.
   useEffect(() => {
     if (rig.reducedMotion || rig.landed) return
     rig.drop = 2.4
-    const tween = gsap.to(rig, {
-      drop: 0,
-      duration: 0.95,
-      delay: 0.35,
-      ease: "power3.in",
-      onComplete: () => {
-        rig.kick = -0.55
-        rig.landed = true
-      },
-    })
+    let tween: gsap.core.Tween | undefined
+    const drop = () => {
+      tween = gsap.to(rig, {
+        drop: 0,
+        duration: 0.95,
+        delay: 0.25,
+        ease: "power3.in",
+        onComplete: () => {
+          rig.kick = -0.55
+          rig.landed = true
+        },
+      })
+    }
+    if (rig.revealed) drop()
+    else window.addEventListener("vfc:revealed", drop, { once: true })
     return () => {
-      tween.kill()
+      window.removeEventListener("vfc:revealed", drop)
+      tween?.kill()
       rig.drop = 0
     }
   }, [])
 
   useFrame((state, delta) => {
     if (!group.current || !pivot.current) return
+    if (rig.loaded < 0.8) rig.loaded = 0.8
     const dt = Math.min(delta, 1 / 30)
     const p = phys.current
     const narrow = size.width < 768
@@ -493,12 +503,19 @@ function Movediza({ quality }: { quality: Quality }) {
     if (!rig.reducedMotion) {
       const t = state.clock.elapsedTime
       const wind = Math.sin(t * 0.7) * 0.03 + Math.sin(t * 1.9) * 0.015
-      const push = -THREE.MathUtils.clamp(rig.pointerVX, -6, 6) * 0.9
+      // Cursor or finger velocity, plus the phone's tilt where there is a gyroscope.
+      const push = -THREE.MathUtils.clamp(rig.pointerVX, -6, 6) * 0.9 - rig.tilt * 1.6
       p.omega += rig.kick
       rig.kick = 0
       p.omega += (-11 * p.theta - 0.9 * p.omega + push + wind) * dt
       p.theta += p.omega * dt
       if (Math.abs(p.theta) > 0.16) {
+        // A hard knock against the rock bed: on a phone you feel it.
+        const now = performance.now()
+        if (Math.abs(p.omega) > 0.6 && now - rig.touchAt < 4000 && now - lastBump.current > 250) {
+          lastBump.current = now
+          navigator.vibrate?.(Math.min(30, 8 + Math.abs(p.omega) * 6))
+        }
         p.theta = Math.sign(p.theta) * 0.16
         p.omega *= -0.35
       }
@@ -558,6 +575,9 @@ export default function RockScene({
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       shadows={quality === "high"}
       frameloop={active ? "always" : "never"}
+      onCreated={() => {
+        if (rig.loaded < 0.5) rig.loaded = 0.5
+      }}
       aria-hidden
     >
       <PerformanceMonitor onDecline={onDecline} />

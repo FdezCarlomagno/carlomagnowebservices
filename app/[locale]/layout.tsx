@@ -98,8 +98,13 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
 
   return (
-    <html lang={locale} className={`${anybody.variable} ${geist.variable}`}>
+    // suppressHydrationWarning: the inline script below adds `is-loading` before React hydrates.
+    <html lang={locale} className={`${anybody.variable} ${geist.variable}`} suppressHydrationWarning>
       <body>
+        <script
+          // Turns the preloader on before the first paint. Without JavaScript it never shows.
+          dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add("is-loading")` }}
+        />
         <script
           type="application/ld+json"
           // JSON-LD must be inline; the content is our own static data.

@@ -108,6 +108,25 @@
     animation: none;
   }
 
+  /* Preloader: only while <html> has is-loading (set by an inline script before the first paint).
+     The hero entrance waits paused underneath, and scrolling is locked. A pure-CSS bail-out hides
+     the loader after 12s even if the script that lifts it never runs. */
+  .preloader {
+    display: none;
+  }
+  .is-loading .preloader {
+    display: block;
+    animation: preloader-bail 0s linear 12s forwards;
+  }
+  .is-loading .hero-name .char,
+  .is-loading .hero-role {
+    animation-play-state: paused;
+  }
+  html.is-loading,
+  html.is-loading body {
+    overflow: hidden;
+  }
+
   .milestone .dot {
     transition:
       background-color 0.4s,
@@ -161,6 +180,20 @@
   from {
     opacity: 0;
     transform: translateY(16px);
+  }
+}
+
+@keyframes preloader-bail {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
   }
 }
 

@@ -22,6 +22,14 @@ export const rig = {
   pointerVX: 0,
   /** The stone already dropped onto the hill in this visit (survives language switches) */
   landed: false,
+  /** Phone tilt from the gyroscope, -1 (left) to 1 (right); 0 where there is none */
+  tilt: 0,
+  /** performance.now() of the last touch on the screen, for haptic feedback */
+  touchAt: 0,
+  /** How far the scene got: 0.5 canvas created, 0.8 stone rendered, 1 grass rendered */
+  loaded: 0,
+  /** The preloader has lifted and the page is visible */
+  revealed: false,
   /** Whether the canvas should render at all */
   visible: true,
   reducedMotion: false,

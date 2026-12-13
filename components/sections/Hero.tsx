@@ -3,6 +3,7 @@ import { site, type Content } from "@/lib/content"
 import HeroTitle from "@/components/motion/HeroTitle"
 import LocalTime from "@/components/motion/LocalTime"
 import IntroGate from "@/components/motion/IntroGate"
+import RockNote from "@/components/motion/RockNote"
 import SocialLinks from "./SocialLinks"
 
 export default function Hero({ c, locale }: { c: Content; locale: Locale }) {
@@ -24,9 +25,9 @@ export default function Hero({ c, locale }: { c: Content; locale: Locale }) {
               <LocalTime timeZone={site.timeZone} locale={locale} label={c.hero.localTime} />
             </p>
           </div>
-          <p className="col-span-12 max-w-[34ch] self-end text-sm leading-relaxed text-granite md:col-span-4 md:col-start-9 md:justify-self-end">
-            {c.hero.rockCaption}
-          </p>
+          <div className="col-span-12 self-end justify-self-end md:col-span-4 md:col-start-9">
+            <RockNote note={c.hero.rockNote} />
+          </div>
         </div>
       </div>
     </header>

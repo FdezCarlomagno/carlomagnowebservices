@@ -9,7 +9,7 @@ import type { Quality } from "./RockScene"
 const RockScene = dynamic(() => import("./RockScene"), { ssr: false })
 
 /**
- * Mounts the WebGL scene after the page is interactive (the H1 stays the LCP element),
+ * Mounts the WebGL scene as soon as the page hydrates (the preloader covers it while it builds),
  * drives it from scroll with GSAP, and stops rendering whenever it is out of view.
  */
 export default function SceneMount() {
@@ -25,75 +25,73 @@ export default function SceneMount() {
     const lowEnd =
       window.innerWidth < 768 || (navigator.hardwareConcurrency ?? 8) <= 4 || window.devicePixelRatio > 2.5
     setQuality(lowEnd ? "low" : "high")
-
-    // After a language switch the scene code is already loaded: show it right away.
-    if (rig.landed) {
-      setReady(true)
-      return
-    }
-
-    // three.js is ~900 KB and building the stone takes a moment, so it never competes with the
-    // first paint: on capable devices it starts once the page has loaded and the main thread is idle;
-    // on phones and low-end devices it waits for the first interaction, or a few seconds at most.
-    let done = false
-    const timers: number[] = []
-    const events = ["pointerdown", "scroll", "keydown", "touchstart"] as const
-    const start = () => {
-      if (done) return
-      done = true
-      setReady(true)
-      cleanup()
-    }
-    const whenIdle = () => {
-      const w = window as Window & typeof globalThis
-      if (typeof w.requestIdleCallback === "function") w.requestIdleCallback(start, { timeout: 1500 })
-      else timers.push(w.setTimeout(start, 200))
-    }
-    const onLoad = () => (lowEnd ? timers.push(window.setTimeout(whenIdle, 3500)) : whenIdle())
-    const cleanup = () => {
-      timers.forEach((t) => window.clearTimeout(t))
-      window.removeEventListener("load", onLoad)
-      events.forEach((e) => window.removeEventListener(e, start))
-    }
-
-    if (lowEnd) events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }))
-    if (document.readyState === "complete") onLoad()
-    else window.addEventListener("load", onLoad, { once: true })
-    return () => {
-      done = true
-      cleanup()
-    }
+    // The preloader covers the page until the stone and the grass have rendered,
+    // so the scene starts right away instead of waiting for an idle moment.
+    setReady(true)
   }, [])
 
   // Pointer: normalized position and horizontal velocity push the stone.
   useEffect(() => {
     let lastX = 0
     let lastT = performance.now()
-    const onMove = (e: PointerEvent) => {
+    const track = (clientX: number, clientY: number) => {
       const now = performance.now()
-      const x = (e.clientX / window.innerWidth) * 2 - 1
+      const x = (clientX / window.innerWidth) * 2 - 1
       const dt = Math.max(now - lastT, 8) / 1000
       rig.pointerVX = rig.pointerVX * 0.5 + ((x - lastX) / dt) * 0.5
       rig.pointerX = x
-      rig.pointerY = -((e.clientY / window.innerHeight) * 2 - 1)
+      rig.pointerY = -((clientY / window.innerHeight) * 2 - 1)
       rig.pointerAt = now
       lastX = x
       lastT = now
     }
-    // On touch screens there is no cursor: a tap pushes the stone away from the finger.
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") track(e.clientX, e.clientY)
+    }
+
+    // Touch: swiping across the screen pushes the stone the way the finger goes, and the grass
+    // parts under it. The listeners are passive, so vertical scrolling is never blocked.
+    const onTouchStart = (e: TouchEvent) => {
+      const t = e.touches[0]
+      if (!t) return
+      lastX = (t.clientX / window.innerWidth) * 2 - 1
+      lastT = performance.now()
+      rig.touchAt = lastT
+      rig.pointerX = lastX
+      rig.pointerY = -((t.clientY / window.innerHeight) * 2 - 1)
+      rig.pointerAt = lastT
+    }
+    const onTouchMove = (e: TouchEvent) => {
+      const t = e.touches[0]
+      if (!t) return
+      track(t.clientX, t.clientY)
+      rig.touchAt = performance.now()
+    }
+    // A tap knocks the stone away from the finger (the stone sits in the middle on phones).
     const onTap = (e: PointerEvent) => {
       if (e.pointerType === "mouse") return
       const x = (e.clientX / window.innerWidth) * 2 - 1
-      rig.pointerX = x
-      rig.pointerY = -((e.clientY / window.innerHeight) * 2 - 1)
-      rig.pointerAt = performance.now()
-      rig.kick += x < 0.3 ? -0.45 : 0.45
+      const center = window.innerWidth < 768 ? 0 : 0.4
+      rig.kick += x < center ? -0.7 : 0.7
     }
+    // Tilting the phone leans on the stone. Android reports this without asking; iOS needs a
+    // permission prompt, which is not worth an interruption here, so there it simply stays at 0.
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (e.gamma == null) return
+      rig.tilt = Math.max(-1, Math.min(1, e.gamma / 35))
+    }
+
     window.addEventListener("pointermove", onMove, { passive: true })
     window.addEventListener("pointerdown", onTap, { passive: true })
+    window.addEventListener("touchstart", onTouchStart, { passive: true })
+    window.addEventListener("touchmove", onTouchMove, { passive: true })
+    window.addEventListener("deviceorientation", onTilt, { passive: true })
     return () => {
       window.removeEventListener("pointermove", onMove)
       window.removeEventListener("pointerdown", onTap)
+      window.removeEventListener("touchstart", onTouchStart)
+      window.removeEventListener("touchmove", onTouchMove)
+      window.removeEventListener("deviceorientation", onTilt)
     }
   }, [])
 

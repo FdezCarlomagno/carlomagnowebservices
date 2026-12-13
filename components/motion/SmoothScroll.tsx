@@ -12,11 +12,20 @@ export default function SmoothScroll() {
     const lenis = new Lenis({ duration: 1.1, anchors: { offset: -64 }, autoRaf: false })
     lenis.on("scroll", ScrollTrigger.update)
 
+    // Scrolling stays locked while the preloader covers the page.
+    const loading = document.documentElement.classList.contains("is-loading")
+    const resume = () => lenis.start()
+    if (loading) {
+      lenis.stop()
+      window.addEventListener("vfc:revealed", resume, { once: true })
+    }
+
     const tick = (time: number) => lenis.raf(time * 1000)
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
 
     return () => {
+      window.removeEventListener("vfc:revealed", resume)
       gsap.ticker.remove(tick)
       lenis.destroy()
     }
