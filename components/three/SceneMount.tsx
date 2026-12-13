@@ -105,37 +105,38 @@ export default function SceneMount() {
       setActive(visible > 0.01)
     }
 
+    // The scene state outlives a language switch, so start from scratch and let the triggers
+    // report where the page really is, both when scrolling and whenever the layout changes.
+    rig.lift = 0
+    rig.inContact = false
+    rig.contact = 0
+
+    const hero = (self: ScrollTrigger) => {
+      rig.lift = self.progress
+      apply()
+    }
+    // The hero framing is fully faded out by the contact section, so switching is never visible.
+    const contact = (self: ScrollTrigger) => {
+      rig.inContact = self.progress > 0
+      rig.contact = self.progress
+      apply()
+    }
     const ctx = gsap.context(() => {
-      gsap.to(rig, {
-        lift: 1,
-        ease: "none",
-        onUpdate: apply,
-        scrollTrigger: { trigger: "#top", start: "top top", end: "bottom top", scrub: true },
-      })
-      ScrollTrigger.create({
-        trigger: "#contact",
-        start: "top bottom",
-        end: "top 25%",
-        scrub: true,
-        onUpdate: (self) => {
-          // The hero framing is fully faded out by now, so switching framings is never visible.
-          rig.inContact = self.progress > 0
-          rig.contact = self.progress
-          apply()
-        },
-        onLeaveBack: () => {
-          rig.inContact = false
-          rig.contact = 0
-          apply()
-        },
-      })
+      ScrollTrigger.create({ trigger: "#top", start: "top top", end: "bottom top", onUpdate: hero, onRefresh: hero })
+      ScrollTrigger.create({ trigger: "#contact", start: "top bottom", end: "top 25%", onUpdate: contact, onRefresh: contact })
     })
     apply()
     return () => ctx.revert()
   }, [ready])
 
   return (
-    <div ref={wrapper} aria-hidden className="pointer-events-none fixed inset-0 z-0">
+    <div
+      ref={wrapper}
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-0"
+      // After a language switch, stay hidden until the triggers know the scroll position.
+      style={instant ? { opacity: 0 } : undefined}
+    >
       {ready && (
         <div className={`h-full w-full ${instant ? "" : "animate-[scene-in_1.2s_ease-out_both]"}`}>
           <RockScene active={active} quality={quality} onDecline={() => setQuality("low")} />

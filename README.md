@@ -43,24 +43,3 @@ lib/seo.ts           ProfilePage + Person structured data
 npm install
 npm run dev
 ```
-
-## SEO checklist (things to do outside the code)
-
-The site already ships a full title and description with my name, canonical and hreflang tags,
-`ProfilePage`/`Person` structured data with every variant of my name, `robots.txt`, `sitemap.xml`
-and an Open Graph image. Search ranking also depends on a few things only I can do:
-
-1. **Google Search Console**: add the property `https://fdez-carlomagno.vercel.app`, choose
-   the *HTML tag* method and put the token in the Vercel environment variable
-   `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, then redeploy and verify. Submit `sitemap.xml` and
-   request indexing for `/` and `/es`.
-2. **LinkedIn**: add the portfolio URL in *Contact info* and as the first item in *Featured*.
-3. **GitHub**: set the profile *Website* field to the portfolio and link it from the profile README.
-4. Use the same URL and the same name ("Valentín F. Carlomagno") everywhere.
-5. Keep the CV and LinkedIn in line with the site: Carlomagno Web Services is 2024 to 2026 and
-   closed to new clients.
-
-## Project skills
-
-`.claude/skills` holds the agent skills used to build this site (official GSAP skills, Anthropic's
-`frontend-design`, Vercel's `web-design-guidelines` and `find-skills`). `skills-lock.json` pins them.

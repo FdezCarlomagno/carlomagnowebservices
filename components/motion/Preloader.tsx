@@ -206,7 +206,6 @@ export default function Preloader({ copy }: { copy: Content["loader"] }) {
             000
           </span>
           <p className="mb-2 flex max-w-[16ch] items-center gap-2.5 text-right text-sm leading-snug text-paper/80 md:mb-4 md:max-w-none md:text-base">
-            <span aria-hidden className="size-2 shrink-0 animate-pulse rounded-full bg-feldspar" />
             <span ref={stage}>{copy.stages[0]}</span>
           </p>
         </div>

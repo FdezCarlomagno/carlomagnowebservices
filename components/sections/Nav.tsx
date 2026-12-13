@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/routing"
-import Link from "next/link"
+import LangLink from "@/components/motion/LangLink"
 import NavBar from "@/components/motion/NavBar"
 import type { Content } from "@/lib/content"
 
@@ -37,17 +37,15 @@ export default function Nav({ c, locale }: { c: Content; locale: Locale }) {
             </a>
           </li>
           <li>
-            {/* Client-side navigation (prefetched): no full reload, and the reader keeps their place. */}
-            <Link
+            <LangLink
               href={other === "en" ? "/" : "/es"}
-              scroll={false}
               hrefLang={other}
               lang={other}
               className="rounded-full border rule px-3 py-1 text-sm text-granite transition-colors hover:border-paper hover:text-paper"
             >
               {c.nav.switchTo}
               <span className="sr-only">, {c.nav.switchLabel}</span>
-            </Link>
+            </LangLink>
           </li>
         </ul>
       </nav>

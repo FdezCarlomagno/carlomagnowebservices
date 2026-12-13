@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/routing"
 import { getContent } from "@/lib/content"
 import SceneMount from "@/components/three/SceneMount"
 import Preloader from "@/components/motion/Preloader"
+import KeepPlace from "@/components/motion/KeepPlace"
 import Nav from "@/components/sections/Nav"
 import Hero from "@/components/sections/Hero"
 import About from "@/components/sections/About"
@@ -33,6 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Studio c={c} />
       </main>
       <Contact c={c} />
+      <KeepPlace />
     </>
   )
 }

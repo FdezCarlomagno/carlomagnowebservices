@@ -67,7 +67,6 @@ const FACETS = [
 /**
  * The Movediza's silhouette: a crest on one side, a long overhang ("the bow") on the other,
  * and a slanted underside that touches the hill at a single small point.
- * Sculpting approach adapted from a Gemini-generated model, rebuilt here so nothing is downloaded.
  */
 function buildRock(detail: number) {
   const geo = sphereGeometry(detail)
