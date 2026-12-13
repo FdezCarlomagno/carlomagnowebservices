@@ -37,7 +37,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
           <div style={{ fontSize: 112, fontWeight: 800, lineHeight: 0.95, letterSpacing: -3 }}>Carlomagno</div>
           <div style={{ display: "flex", marginTop: 32, fontSize: 40, color: "#e8a797" }}>UI/UX Engineer at diagnoVET</div>
         </div>
-        <div style={{ display: "flex", fontSize: 24, color: "#a49d96" }}>carlomagnowebservices.vercel.app</div>
+        <div style={{ display: "flex", fontSize: 24, color: "#a49d96" }}>fdez-carlomagno.vercel.app</div>
       </div>
     ),
     size,

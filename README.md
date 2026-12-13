@@ -1,7 +1,7 @@
 # Valentín F. Carlomagno: portfolio
 
 Personal portfolio of Valentín Fernández Carlomagno, UI/UX Engineer at diagnoVET.
-Live at **https://carlomagnowebservices.vercel.app** (English on `/`, Spanish on `/es`).
+Live at **https://fdez-carlomagno.vercel.app** (English on `/`, Spanish on `/es`).
 
 This site used to be the home of Carlomagno Web Services, my freelance studio (2024 to 2026).
 The studio no longer takes client work, and the site is now my personal portfolio.
@@ -50,7 +50,7 @@ The site already ships a full title and description with my name, canonical and 
 `ProfilePage`/`Person` structured data with every variant of my name, `robots.txt`, `sitemap.xml`
 and an Open Graph image. Search ranking also depends on a few things only I can do:
 
-1. **Google Search Console**: add the property `https://carlomagnowebservices.vercel.app`, choose
+1. **Google Search Console**: add the property `https://fdez-carlomagno.vercel.app`, choose
    the *HTML tag* method and put the token in the Vercel environment variable
    `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, then redeploy and verify. Submit `sitemap.xml` and
    request indexing for `/` and `/es`.

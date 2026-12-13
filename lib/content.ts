@@ -6,7 +6,7 @@ import type { Locale } from "@/i18n/routing"
  */
 
 export const site = {
-  url: "https://carlomagnowebservices.vercel.app",
+  url: "https://fdez-carlomagno.vercel.app",
   name: "Valentín F. Carlomagno",
   fullName: "Valentín Fernández Carlomagno",
   email: "valentinfcarlomagno@gmail.com",
@@ -178,7 +178,8 @@ const en: Content = {
       {
         name: "Analía Carlomagno",
         summary: "Landing page and online gallery for a visual artist",
-        detail: "A quiet, image-first site that puts the artwork ahead of the interface. Live in production.",
+        detail:
+          "Landing page for the visual artist Analía Carlomagno: a gallery of the work, agendas and original objects. Live in production.",
         stack: ["React", "CSS"],
         links: projectLinks.analia,
         images: projectImages.analia,
@@ -366,7 +367,8 @@ const es: Content = {
       {
         name: "Analía Carlomagno",
         summary: "Landing page y galería online para una artista plástica",
-        detail: "Un sitio sobrio que pone la obra por delante de la interfaz. En producción.",
+        detail:
+          "Landing page para la artista plástica Analía Carlomagno: galería de obra, agendas y objetos de autor. En producción.",
         stack: ["React", "CSS"],
         links: projectLinks.analia.map((l) => ({ ...l, label: l.label === "Live site" ? "Sitio" : "Código" })),
         images: projectImages.analia,
