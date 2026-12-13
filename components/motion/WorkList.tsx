@@ -9,6 +9,8 @@ import type { Project } from "@/lib/content"
  * A plain list of names. Hovering stretches a name along the font's width axis and,
  * with a mouse, a screenshot of the project follows the cursor. Opening a row reveals
  * the screenshots, what it is, the stack and the links.
+ * Screenshots are already webp. They skip the image optimizer: in dev that
+ * request can hang, and the frame stays empty.
  */
 export default function WorkList({
   projects,
@@ -93,6 +95,7 @@ export default function WorkList({
               alt=""
               fill
               sizes="22rem"
+              unoptimized
               loading="eager"
               className={`object-cover object-top transition-opacity duration-300 ${hoverIndex === i ? "opacity-100" : "opacity-0"}`}
             />
@@ -147,6 +150,7 @@ export default function WorkList({
                           src={src}
                           alt={`${project.name}, ${shot.toLowerCase()} ${n + 1}`}
                           fill
+                          unoptimized
                           sizes="(min-width: 768px) 30vw, 85vw"
                           className="object-cover object-top"
                         />
