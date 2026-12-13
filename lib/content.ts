@@ -23,6 +23,8 @@ export type Project = {
   detail: string
   stack: string[]
   links: { label: string; href: string }[]
+  /** Screenshots in /public/work, 1600x1000 */
+  images?: string[]
 }
 
 export type Chapter = {
@@ -40,7 +42,7 @@ export type Content = {
   intro: { heading: string; statement: string; aside: string; photoAlt: string }
   now: { heading: string; lede: string; prsLabel: string; chapters: Chapter[] }
   journey: { heading: string; milestones: Milestone[] }
-  work: { heading: string; lede: string; open: string; close: string; projects: Project[] }
+  work: { heading: string; lede: string; open: string; close: string; shot: string; projects: Project[] }
   practice: {
     heading: string
     principles: { title: string; body: string }[]
@@ -54,6 +56,12 @@ export type Content = {
   }
   studio: { heading: string; years: string; body: string; status: string; sites: { label: string; href: string }[] }
   contact: { heading: string; body: string; email: string; cv: string; cvHref: string; credit: string }
+}
+
+const projectImages = {
+  analia: ["/work/analia-1.webp", "/work/analia-2.webp"],
+  zumba: ["/work/zumba-1.webp", "/work/zumba-2.webp", "/work/zumba-3.webp"],
+  countries: ["/work/countries-1.webp", "/work/countries-2.webp"],
 }
 
 const projectLinks = {
@@ -165,6 +173,7 @@ const en: Content = {
     lede: "Side projects and university work. Open any of them for the details.",
     open: "Show details",
     close: "Hide details",
+    shot: "Screenshot",
     projects: [
       {
         name: "Analía Carlomagno",
@@ -172,6 +181,7 @@ const en: Content = {
         detail: "A quiet, image-first site that puts the artwork ahead of the interface. Live in production.",
         stack: ["React", "CSS"],
         links: projectLinks.analia,
+        images: projectImages.analia,
       },
       {
         name: "Zumba MEU",
@@ -179,6 +189,7 @@ const en: Content = {
         detail: "Landing page and agenda backed by my own events API, with JWT auth and Zod validation.",
         stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
         links: projectLinks.zumba,
+        images: projectImages.zumba,
       },
       {
         name: "Scooter-sharing platform",
@@ -200,6 +211,7 @@ const en: Content = {
         detail: "Browse countries, save favorites and compare data in interactive charts.",
         stack: ["Angular"],
         links: projectLinks.countries,
+        images: projectImages.countries,
       },
       {
         name: "Video Game Catalog",
@@ -349,6 +361,7 @@ const es: Content = {
     lede: "Proyectos propios y de la facultad. Abrí cualquiera para ver el detalle.",
     open: "Ver detalle",
     close: "Ocultar detalle",
+    shot: "Captura",
     projects: [
       {
         name: "Analía Carlomagno",
@@ -356,6 +369,7 @@ const es: Content = {
         detail: "Un sitio sobrio que pone la obra por delante de la interfaz. En producción.",
         stack: ["React", "CSS"],
         links: projectLinks.analia.map((l) => ({ ...l, label: l.label === "Live site" ? "Sitio" : "Código" })),
+        images: projectImages.analia,
       },
       {
         name: "Zumba MEU",
@@ -363,6 +377,7 @@ const es: Content = {
         detail: "Landing page y agenda sobre una API de eventos propia, con autenticación JWT y validación con Zod.",
         stack: ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
         links: projectLinks.zumba.map((l) => ({ ...l, label: l.label === "Code" ? "Código" : "API de eventos" })),
+        images: projectImages.zumba,
       },
       {
         name: "Plataforma de monopatines",
@@ -384,6 +399,7 @@ const es: Content = {
         detail: "Explorar países, guardar favoritos y comparar datos en gráficos interactivos.",
         stack: ["Angular"],
         links: projectLinks.countries.map((l) => ({ ...l, label: "Sitio" })),
+        images: projectImages.countries,
       },
       {
         name: "Catálogo de videojuegos",

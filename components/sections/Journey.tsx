@@ -7,7 +7,7 @@ export default function Journey({ c }: { c: Content }) {
       <div className="grid grid-cols-12 gap-x-6 gap-y-12">
         <h2
           id="journey-heading"
-          className="display col-span-12 text-[clamp(2.6rem,7vw,6.5rem)] [--wdth:118] lg:sticky lg:top-24 lg:col-span-5 lg:self-start"
+          className="display col-span-12 text-[clamp(2.25rem,7vw,6.5rem)] [--wdth:100] sm:[--wdth:118] lg:sticky lg:top-24 lg:col-span-5 lg:self-start"
         >
           {c.journey.heading}
         </h2>

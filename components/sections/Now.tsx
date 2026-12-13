@@ -9,7 +9,7 @@ export default function Now({ c }: { c: Content }) {
       <div className="shell flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
         <h2
           id="now-heading"
-          className="display text-[clamp(2.6rem,7vw,6.5rem)] [--wdth:118]"
+          className="display text-[clamp(2.25rem,7vw,6.5rem)] [--wdth:100] sm:[--wdth:118]"
         >
           {c.now.heading}
         </h2>

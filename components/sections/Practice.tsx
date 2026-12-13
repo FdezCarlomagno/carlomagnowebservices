@@ -76,7 +76,7 @@ export default function Practice({ c }: { c: Content }) {
   const [native, english] = p.languages.split("|")
   return (
     <section id="practice" aria-labelledby="practice-heading" className="shell relative z-10 py-[14vh]">
-      <h2 id="practice-heading" className="display text-[clamp(2.6rem,7vw,6.5rem)] [--wdth:118]">
+      <h2 id="practice-heading" className="display text-[clamp(2.25rem,7vw,6.5rem)] [--wdth:100] sm:[--wdth:118]">
         {p.heading}
       </h2>
 

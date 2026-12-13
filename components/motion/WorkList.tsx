@@ -1,17 +1,55 @@
 "use client"
 
 import { useRef, useState } from "react"
+import Image from "next/image"
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap"
 import type { Project } from "@/lib/content"
 
 /**
- * A plain list of names. Hovering stretches a name along the font's width axis,
- * and opening a row reveals what it is, the stack and the links.
+ * A plain list of names. Hovering stretches a name along the font's width axis and,
+ * with a mouse, a screenshot of the project follows the cursor. Opening a row reveals
+ * the screenshots, what it is, the stack and the links.
  */
-export default function WorkList({ projects, open, close }: { projects: Project[]; open: string; close: string }) {
+export default function WorkList({
+  projects,
+  open,
+  close,
+  shot,
+}: {
+  projects: Project[]
+  open: string
+  close: string
+  shot: string
+}) {
   const root = useRef<HTMLOListElement>(null)
+  const preview = useRef<HTMLDivElement>(null)
   const [openIndex, setOpenIndex] = useState<number | null>(null)
-  const { contextSafe } = useGSAP({ scope: root })
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null)
+  // Preview images mount on the first hover: nothing to download for touch or keyboard visitors.
+  const [armed, setArmed] = useState(false)
+  const follow = useRef<{ x: (v: number) => void; y: (v: number) => void } | null>(null)
+  const { contextSafe } = useGSAP(
+    () => {
+      if (!preview.current) return
+      follow.current = {
+        x: gsap.quickTo(preview.current, "x", { duration: 0.6, ease: "power3.out" }),
+        y: gsap.quickTo(preview.current, "y", { duration: 0.6, ease: "power3.out" }),
+      }
+    },
+    { scope: root },
+  )
+
+  // The floating preview only makes sense with a precise pointer.
+  const onMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return
+    follow.current?.x(e.clientX + 24)
+    follow.current?.y(e.clientY - 120)
+  }
+  const showPreview = (i: number | null) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return
+    setArmed(true)
+    setHoverIndex(i !== null && projects[i].images?.length && openIndex !== i ? i : null)
+  }
 
   const toggle = contextSafe((index: number) => {
     const next = openIndex === index ? null : index
@@ -35,15 +73,37 @@ export default function WorkList({ projects, open, close }: { projects: Project[
       })
     })
     setOpenIndex(next)
+    setHoverIndex(null)
   })
 
   return (
-    <ol ref={root} className="border-t rule">
+    <ol ref={root} className="border-t rule" onPointerMove={onMove} onPointerLeave={showPreview(null)}>
+      <div
+        ref={preview}
+        aria-hidden
+        className={`pointer-events-none fixed left-0 top-0 z-40 hidden aspect-[16/10] w-[22rem] overflow-hidden rounded-2xl shadow-2xl shadow-black/50 transition-[opacity,scale] duration-300 ease-[var(--ease-out-soft)] [@media(pointer:fine)]:block ${
+          hoverIndex === null ? "scale-90 opacity-0" : "scale-100 opacity-100"
+        }`}
+      >
+        {projects.map((project, i) =>
+          armed && project.images?.[0] ? (
+            <Image
+              key={project.name}
+              src={project.images[0]}
+              alt=""
+              fill
+              sizes="22rem"
+              loading="eager"
+              className={`object-cover object-top transition-opacity duration-300 ${hoverIndex === i ? "opacity-100" : "opacity-0"}`}
+            />
+          ) : null,
+        )}
+      </div>
       {projects.map((project, i) => {
         const isOpen = openIndex === i
         const panelId = `project-${i}`
         return (
-          <li key={project.name} className="border-b rule">
+          <li key={project.name} className="border-b rule" onPointerEnter={showPreview(i)}>
             <h3 className="m-0">
               <button
                 type="button"
@@ -76,6 +136,24 @@ export default function WorkList({ projects, open, close }: { projects: Project[
               inert={!isOpen}
             >
               <div className="work-inner grid grid-cols-12 gap-x-6 pb-10 opacity-0">
+                {project.images?.length ? (
+                  <ul className="col-span-12 mb-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
+                    {project.images.map((src, n) => (
+                      <li
+                        key={src}
+                        className="relative aspect-[16/10] w-[85%] shrink-0 snap-start overflow-hidden rounded-xl border rule md:w-auto"
+                      >
+                        <Image
+                          src={src}
+                          alt={`${project.name}, ${shot.toLowerCase()} ${n + 1}`}
+                          fill
+                          sizes="(min-width: 768px) 30vw, 85vw"
+                          className="object-cover object-top"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 <p className="col-span-12 max-w-[60ch] text-lg text-paper/90 md:col-span-6 md:col-start-1">
                   {project.detail}
                 </p>

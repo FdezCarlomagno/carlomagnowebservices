@@ -6,7 +6,7 @@ export default function Contact({ c }: { c: Content }) {
   return (
     <footer id="contact" className="relative z-10 flex min-h-[100svh] flex-col">
       <div className="shell flex flex-1 flex-col justify-center py-[12vh]">
-        <h2 className="display text-[clamp(4rem,15vw,15rem)] font-extrabold leading-[0.85] tracking-[-0.04em] [--wdth:112]">
+        <h2 className="display text-[clamp(3.25rem,15vw,15rem)] font-extrabold leading-[0.85] tracking-[-0.04em] [--wdth:100] sm:[--wdth:112]">
           {c.contact.heading}
         </h2>
         <p className="mt-8 max-w-[40ch] text-xl leading-relaxed text-paper/85">{c.contact.body}</p>

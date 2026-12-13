@@ -4,13 +4,11 @@ import HeroTitle from "@/components/motion/HeroTitle"
 import LocalTime from "@/components/motion/LocalTime"
 import IntroGate from "@/components/motion/IntroGate"
 import SocialLinks from "./SocialLinks"
-import Nav from "./Nav"
 
 export default function Hero({ c, locale }: { c: Content; locale: Locale }) {
   return (
     <header id="top" className="relative z-10 flex min-h-[100svh] flex-col">
       <IntroGate />
-      <Nav c={c} locale={locale} />
 
       <div className="shell flex flex-1 flex-col justify-between pb-10 pt-[calc(6vh+4.5rem)] md:pb-14 md:pt-[calc(8vh+5rem)]">
         <HeroTitle name={["Valentín F.", "Carlomagno"]} role={c.hero.role} />

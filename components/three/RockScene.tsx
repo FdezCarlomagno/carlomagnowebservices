@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useRef } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
 import { PerformanceMonitor, SoftShadows } from "@react-three/drei"
 import * as THREE from "three"
@@ -374,14 +374,55 @@ function buildRidge(detail: number) {
   return { geo, contactY: (hit?.point.y ?? 0) - 0.03 }
 }
 
+function Grass({
+  ridgeGeo,
+  count,
+  shadows,
+  parent,
+}: {
+  ridgeGeo: THREE.BufferGeometry
+  count: number
+  shadows: boolean
+  parent: React.RefObject<THREE.Group | null>
+}) {
+  const { camera } = useThree()
+  const ray = useMemo(() => new THREE.Raycaster(), [])
+  const hit = useMemo(() => new THREE.Vector3(), [])
+  const inv = useMemo(() => new THREE.Matrix4(), [])
+  const ndc = useMemo(() => new THREE.Vector2(), [])
+  const grass = useMemo(() => buildGrass(ridgeGeo, count), [ridgeGeo, count])
+  useEffect(
+    () => () => {
+      grass.geometry.dispose()
+      ;(grass.material as THREE.Material).dispose()
+      grass.dispose()
+    },
+    [grass],
+  )
+
+  // Wind, and blades part around the pointer for a couple of seconds after it moves.
+  useFrame((state) => {
+    const u = (grass.material as THREE.Material).userData.uniforms
+    u.uTime.value = state.clock.elapsedTime
+    const recent = !rig.reducedMotion && performance.now() - rig.pointerAt < 2500
+    u.uPush.value = THREE.MathUtils.lerp(u.uPush.value, recent ? 1 : 0, 0.08)
+    if (recent && parent.current) {
+      parent.current.updateMatrixWorld()
+      ray.setFromCamera(ndc.set(rig.pointerX, rig.pointerY), camera)
+      ray.ray.applyMatrix4(inv.copy(parent.current.matrixWorld).invert())
+      ray.ray.direction.normalize()
+      if (pointerOnRidge(ray.ray, hit)) u.uPointer.value.lerp(hit, 0.35)
+    }
+  })
+
+  return <primitive object={grass} receiveShadow={shadows} />
+}
+
 function Movediza({ quality }: { quality: Quality }) {
   const group = useRef<THREE.Group>(null)
   const pivot = useRef<THREE.Group>(null)
   const phys = useRef({ theta: 0, omega: 0, yaw: 0, tiltX: 0 })
-  const { viewport, size, camera } = useThree()
-  const ray = useMemo(() => new THREE.Raycaster(), [])
-  const hit = useMemo(() => new THREE.Vector3(), [])
-  const inv = useMemo(() => new THREE.Matrix4(), [])
+  const { viewport, size } = useThree()
 
   const rockGeo = useMemo(() => buildRock(quality === "high" ? 72 : 36), [quality])
   const granite = useMemo(() => graniteMaterial(), [])
@@ -391,16 +432,20 @@ function Movediza({ quality }: { quality: Quality }) {
   useEffect(() => () => ridge.geo.dispose(), [ridge])
   useEffect(() => () => granite.dispose(), [granite])
   const ground = useMemo(() => groundMaterial(), [])
-  const grass = useMemo(() => buildGrass(ridge.geo, quality === "high" ? 14000 : 5000), [ridge, quality])
   useEffect(() => () => ground.dispose(), [ground])
-  useEffect(
-    () => () => {
-      grass.geometry.dispose()
-      ;(grass.material as THREE.Material).dispose()
-      grass.dispose()
-    },
-    [grass],
-  )
+
+  // Grass grows in after the stone: building and compiling it is the heaviest step, and
+  // splitting it off keeps that work out of the first frame's long task.
+  const [grassReady, setGrassReady] = useState(false)
+  useEffect(() => {
+    const go = () => setGrassReady(true)
+    if (typeof window.requestIdleCallback !== "function") {
+      const t = window.setTimeout(go, 300)
+      return () => window.clearTimeout(t)
+    }
+    const id = window.requestIdleCallback(go, { timeout: 1200 })
+    return () => window.cancelIdleCallback(id)
+  }, [])
 
   // The stone drops onto the hill on first load, then rocks from the impact.
   useEffect(() => {
@@ -462,19 +507,6 @@ function Movediza({ quality }: { quality: Quality }) {
       p.tiltX = THREE.MathUtils.lerp(p.tiltX, rig.pointerY * 0.06, 0.04)
     }
 
-    // Grass: wind, and blades part around the pointer for a couple of seconds after it moves.
-    const u = (grass.material as THREE.Material).userData.uniforms
-    u.uTime.value = state.clock.elapsedTime
-    const recent = !rig.reducedMotion && performance.now() - rig.pointerAt < 2500
-    u.uPush.value = THREE.MathUtils.lerp(u.uPush.value, recent ? 1 : 0, 0.08)
-    if (recent) {
-      group.current.updateMatrixWorld()
-      ray.setFromCamera(new THREE.Vector2(rig.pointerX, rig.pointerY), camera)
-      ray.ray.applyMatrix4(inv.copy(group.current.matrixWorld).invert())
-      ray.ray.direction.normalize()
-      if (pointerOnRidge(ray.ray, hit)) u.uPointer.value.lerp(hit, 0.35)
-    }
-
     pivot.current.position.y = ridge.contactY + rig.drop
     pivot.current.rotation.z = p.theta
     pivot.current.rotation.y = p.yaw - 0.35
@@ -501,7 +533,7 @@ function Movediza({ quality }: { quality: Quality }) {
       <directionalLight position={[3.5, 2, -4]} color="#e8a797" intensity={2.2} />
 
       <mesh geometry={ridge.geo} material={ground} receiveShadow={high} />
-      <primitive object={grass} receiveShadow={high} />
+      {grassReady && <Grass ridgeGeo={ridge.geo} count={high ? 14000 : 5000} shadows={high} parent={group} />}
 
       <group ref={pivot}>
         <mesh geometry={rockGeo} material={granite} castShadow={high} receiveShadow={high} />
