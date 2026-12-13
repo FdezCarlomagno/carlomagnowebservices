@@ -16,8 +16,12 @@ export const rig = {
   /** Pointer in normalized device coords (-1..1) */
   pointerX: 0,
   pointerY: 0,
+  /** performance.now() of the last pointer move or tap, so the grass knows when to part */
+  pointerAt: 0,
   /** Horizontal pointer velocity, decays every frame */
   pointerVX: 0,
+  /** The stone already dropped onto the hill in this visit (survives language switches) */
+  landed: false,
   /** Whether the canvas should render at all */
   visible: true,
   reducedMotion: false,

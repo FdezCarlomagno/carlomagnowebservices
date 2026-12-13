@@ -1,5 +1,5 @@
 import { site, type Content } from "@/lib/content"
-import Magnetic from "@/components/motion/Magnetic"
+import SocialLinks from "./SocialLinks"
 
 export default function Contact({ c }: { c: Content }) {
   const year = 2026
@@ -11,32 +11,8 @@ export default function Contact({ c }: { c: Content }) {
         </h2>
         <p className="mt-8 max-w-[40ch] text-xl leading-relaxed text-paper/85">{c.contact.body}</p>
 
-        <div className="mt-12 flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-12">
-          <Magnetic>
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-3 rounded-full bg-feldspar px-7 py-4 text-lg font-medium text-night transition-colors hover:bg-paper"
-            >
-              {c.contact.email}
-            </a>
-          </Magnetic>
-          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-lg">
-            <li>
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer me" className="link-underline">
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href={site.github} target="_blank" rel="noopener noreferrer me" className="link-underline">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={c.contact.cvHref} download className="link-underline">
-                {c.contact.cv}
-              </a>
-            </li>
-          </ul>
+        <div className="mt-12">
+          <SocialLinks c={c} size="lg" />
         </div>
         <p className="mt-6 text-granite">{site.email}</p>
       </div>

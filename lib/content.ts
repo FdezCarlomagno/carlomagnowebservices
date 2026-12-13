@@ -92,7 +92,7 @@ const en: Content = {
     location: "Tandil, Argentina",
     localTime: "local time",
     rockCaption:
-      "For centuries a granite boulder balanced on the edge of a hill in Tandil, rocking in the wind. Move your cursor, or tap, to push it.",
+      "La Piedra Movediza, Tandil. Move the cursor or tap to push it.",
     scroll: "Scroll to read more",
   },
   intro: {
@@ -215,25 +215,25 @@ const en: Content = {
     principles: [
       {
         title: "Detail first",
-        body: "Spacing, states, empty screens and error messages get the same attention as the main flow.",
+        body: "States, spacing and errors count as much as the main flow.",
       },
       {
         title: "Product thinking",
-        body: "I start from what the person using it needs to get done, then decide what to build.",
+        body: "I start from what the user needs to get done.",
       },
       {
         title: "From idea to production",
-        body: "I take a feature from the first sketch to the merged pull request, front end and back end.",
+        body: "From the first sketch to the merged PR, front and back.",
       },
     ],
     aiTitle: "AI-assisted development",
     aiBody:
-      "I work every day with coding agents like Claude Code, and I write my own skills and MCP servers to make them fit how I build.",
+      "Claude Code every day, with my own skills and MCP servers.",
     dailyLabel: "Every day",
     daily: ["TypeScript", "React", "Tailwind CSS", "Python", "FastAPI", "Firebase", "Stripe", "PostHog", "Figma"],
     alsoLabel: "Also",
     also: ["Next.js", "Node.js", "Java", "Spring Boot", "PostgreSQL", "Google Cloud", "Playwright", "Angular", "Kotlin"],
-    languages: "Spanish is my first language. English: Cambridge B2 First (FCE), passed at C1 level.",
+    languages: "Spanish, native|English, C1 (Cambridge FCE)",
   },
   studio: {
     heading: "Carlomagno Web Services",
@@ -248,7 +248,7 @@ const en: Content = {
   contact: {
     heading: "Let's talk",
     body: "Write to me about product, interfaces, or something you're building.",
-    email: "Send an email",
+    email: "Email me",
     cv: "Download CV (PDF)",
     cvHref: "/cv/Valentin_Carlomagno_CV_EN.pdf",
     credit: "Designed and built by Valentín in Tandil.",
@@ -276,7 +276,7 @@ const es: Content = {
     location: "Tandil, Argentina",
     localTime: "hora local",
     rockCaption:
-      "Durante siglos, una roca de granito se balanceó al borde de un cerro en Tandil, movida por el viento. Mové el cursor, o tocá la pantalla, para empujarla.",
+      "La Piedra Movediza, Tandil. Mové el cursor o tocá para empujarla.",
     scroll: "Bajá para seguir leyendo",
   },
   intro: {
@@ -399,25 +399,25 @@ const es: Content = {
     principles: [
       {
         title: "Primero el detalle",
-        body: "Los espaciados, los estados, las pantallas vacías y los mensajes de error reciben la misma atención que el flujo principal.",
+        body: "Estados, espaciados y errores cuentan tanto como el flujo principal.",
       },
       {
         title: "Pensamiento de producto",
-        body: "Arranco por lo que la persona necesita resolver y recién ahí decido qué construir.",
+        body: "Arranco por lo que la persona necesita resolver.",
       },
       {
         title: "De la idea a producción",
-        body: "Llevo una funcionalidad desde el primer boceto hasta el pull request mergeado, frontend y backend.",
+        body: "Del primer boceto al PR mergeado, front y back.",
       },
     ],
     aiTitle: "Desarrollo asistido por IA",
     aiBody:
-      "Trabajo todos los días con agentes de código como Claude Code, y escribo mis propias skills y servidores MCP para adaptarlos a cómo construyo.",
+      "Claude Code todos los días, con mis propias skills y servidores MCP.",
     dailyLabel: "Todos los días",
     daily: ["TypeScript", "React", "Tailwind CSS", "Python", "FastAPI", "Firebase", "Stripe", "PostHog", "Figma"],
     alsoLabel: "También",
     also: ["Next.js", "Node.js", "Java", "Spring Boot", "PostgreSQL", "Google Cloud", "Playwright", "Angular", "Kotlin"],
-    languages: "Español nativo. Inglés: Cambridge B2 First (FCE), aprobado con nivel C1.",
+    languages: "Español, nativo|Inglés, C1 (Cambridge FCE)",
   },
   studio: {
     heading: "Carlomagno Web Services",
@@ -432,7 +432,7 @@ const es: Content = {
   contact: {
     heading: "Hablemos",
     body: "Escribime sobre producto, interfaces o algo que estés construyendo.",
-    email: "Mandar un email",
+    email: "Escribime",
     cv: "Descargar CV (PDF)",
     cvHref: "/cv/Valentin_Carlomagno_CV_ES.pdf",
     credit: "Diseñado y construido por Valentín en Tandil.",

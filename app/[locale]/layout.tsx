@@ -109,7 +109,6 @@ export default async function LocaleLayout({
           <SmoothScroll />
           {children}
         </NextIntlClientProvider>
-        <div className="grain" aria-hidden />
         <Analytics />
         <SpeedInsights />
       </body>

@@ -38,7 +38,7 @@ export default function HorizontalTrack({ children }: { children: React.ReactNod
   )
 
   return (
-    <div ref={root} className="overflow-hidden lg:overflow-visible">
+    <div ref={root} className="overflow-x-clip">
       <div
         ref={track}
         className="shell flex flex-col gap-16 lg:w-max lg:max-w-none lg:flex-row lg:gap-[6vw] lg:pr-[20vw] will-change-transform"

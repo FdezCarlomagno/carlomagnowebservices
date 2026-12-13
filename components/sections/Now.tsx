@@ -6,14 +6,14 @@ import ChapterVisual from "./ChapterVisual"
 export default function Now({ c }: { c: Content }) {
   return (
     <section id="now" aria-labelledby="now-heading" className="relative z-10 py-[12vh]">
-      <div className="shell grid grid-cols-12 gap-x-6 gap-y-8">
+      <div className="shell flex flex-wrap items-end justify-between gap-x-16 gap-y-8">
         <h2
           id="now-heading"
-          className="display col-span-12 text-[clamp(2.6rem,7vw,6.5rem)] [--wdth:118] lg:col-span-7"
+          className="display text-[clamp(2.6rem,7vw,6.5rem)] [--wdth:118]"
         >
           {c.now.heading}
         </h2>
-        <div className="col-span-12 self-end lg:col-span-4 lg:col-start-9">
+        <div className="max-w-[46ch]">
           <p className="max-w-[46ch] text-lg leading-relaxed text-paper/85">
             {c.now.lede.split("diagnoVET")[0]}
             <a href={site.diagnovet} target="_blank" rel="noopener noreferrer" className="link-underline text-paper">

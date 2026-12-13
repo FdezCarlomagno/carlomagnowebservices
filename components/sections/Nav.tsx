@@ -1,9 +1,10 @@
 import type { Locale } from "@/i18n/routing"
+import Link from "next/link"
+import NavBar from "@/components/motion/NavBar"
 import type { Content } from "@/lib/content"
 
 export default function Nav({ c, locale }: { c: Content; locale: Locale }) {
-  const other = locale === "en" ? "es" : "en"
-  const otherHref = other === "en" ? "/" : "/es"
+  const other: Locale = locale === "en" ? "es" : "en"
 
   return (
     <>
@@ -13,7 +14,8 @@ export default function Nav({ c, locale }: { c: Content; locale: Locale }) {
       >
         {c.nav.skip}
       </a>
-      <nav aria-label="Primary" className="shell relative z-20 flex items-center justify-between py-6 md:py-8">
+      <NavBar>
+      <nav aria-label="Primary" className="shell flex items-center justify-between py-4 md:py-5">
         <a href="#top" className="font-display text-lg font-bold [font-variation-settings:'wdth'_120]">
           VFC
           <span className="sr-only"> · Valentín F. Carlomagno</span>
@@ -35,18 +37,21 @@ export default function Nav({ c, locale }: { c: Content; locale: Locale }) {
             </a>
           </li>
           <li>
-            <a
-              href={otherHref}
+            {/* Client-side navigation (prefetched): no full reload, and the reader keeps their place. */}
+            <Link
+              href={other === "en" ? "/" : "/es"}
+              scroll={false}
               hrefLang={other}
               lang={other}
               className="rounded-full border rule px-3 py-1 text-sm text-granite transition-colors hover:border-paper hover:text-paper"
             >
               {c.nav.switchTo}
               <span className="sr-only">, {c.nav.switchLabel}</span>
-            </a>
+            </Link>
           </li>
         </ul>
       </nav>
+      </NavBar>
     </>
   )
 }

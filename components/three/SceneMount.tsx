@@ -17,12 +17,20 @@ export default function SceneMount() {
   const [ready, setReady] = useState(false)
   const [active, setActive] = useState(true)
   const [quality, setQuality] = useState<Quality>("high")
+  // True only when remounting after a language switch (no fade-in then).
+  const [instant] = useState(() => rig.landed)
 
   useEffect(() => {
     rig.reducedMotion = prefersReducedMotion()
     const lowEnd =
       window.innerWidth < 768 || (navigator.hardwareConcurrency ?? 8) <= 4 || window.devicePixelRatio > 2.5
     setQuality(lowEnd ? "low" : "high")
+
+    // After a language switch the scene code is already loaded: show it right away.
+    if (rig.landed) {
+      setReady(true)
+      return
+    }
 
     // three.js is ~900 KB and building the stone takes a moment, so it never competes with the
     // first paint: on capable devices it starts once the page has loaded and the main thread is idle;
@@ -68,6 +76,7 @@ export default function SceneMount() {
       rig.pointerVX = rig.pointerVX * 0.5 + ((x - lastX) / dt) * 0.5
       rig.pointerX = x
       rig.pointerY = -((e.clientY / window.innerHeight) * 2 - 1)
+      rig.pointerAt = now
       lastX = x
       lastT = now
     }
@@ -75,6 +84,9 @@ export default function SceneMount() {
     const onTap = (e: PointerEvent) => {
       if (e.pointerType === "mouse") return
       const x = (e.clientX / window.innerWidth) * 2 - 1
+      rig.pointerX = x
+      rig.pointerY = -((e.clientY / window.innerHeight) * 2 - 1)
+      rig.pointerAt = performance.now()
       rig.kick += x < 0.3 ? -0.45 : 0.45
     }
     window.addEventListener("pointermove", onMove, { passive: true })
@@ -127,7 +139,7 @@ export default function SceneMount() {
   return (
     <div ref={wrapper} aria-hidden className="pointer-events-none fixed inset-0 z-0">
       {ready && (
-        <div className="h-full w-full animate-[scene-in_1.2s_ease-out_both]">
+        <div className={`h-full w-full ${instant ? "" : "animate-[scene-in_1.2s_ease-out_both]"}`}>
           <RockScene active={active} quality={quality} onDecline={() => setQuality("low")} />
         </div>
       )}
