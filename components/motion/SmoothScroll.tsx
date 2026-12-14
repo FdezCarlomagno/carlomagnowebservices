@@ -24,8 +24,19 @@ export default function SmoothScroll() {
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
 
+    // The screenshot viewer locks the page. Lenis listens to the wheel itself,
+    // so overflow:hidden on its own does not hold the background still.
+    const lock = () => lenis.stop()
+    const unlock = () => {
+      if (!document.documentElement.classList.contains("is-loading")) lenis.start()
+    }
+    window.addEventListener("vfc:scroll-lock", lock)
+    window.addEventListener("vfc:scroll-unlock", unlock)
+
     return () => {
       window.removeEventListener("vfc:revealed", resume)
+      window.removeEventListener("vfc:scroll-lock", lock)
+      window.removeEventListener("vfc:scroll-unlock", unlock)
       gsap.ticker.remove(tick)
       lenis.destroy()
     }

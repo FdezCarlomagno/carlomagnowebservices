@@ -123,8 +123,34 @@
     animation-play-state: paused;
   }
   html.is-loading,
-  html.is-loading body {
+  html.is-loading body,
+  html.is-lightbox,
+  html.is-lightbox body {
     overflow: hidden;
+  }
+
+  /* Native dialog resets. The viewer sits in the top layer, above the fixed nav. */
+  .shot-viewer {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-paper);
+    overflow: hidden;
+  }
+  .shot-viewer[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shot-viewer::backdrop {
+    background: rgb(18 23 41 / 0.92);
   }
 
   .milestone .dot {

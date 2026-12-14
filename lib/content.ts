@@ -59,7 +59,18 @@ export type Content = {
   intro: { heading: string; statement: string; aside: string; photoAlt: string }
   now: { heading: string; lede: string; prsLabel: string; chapters: Chapter[] }
   journey: { heading: string; milestones: Milestone[] }
-  work: { heading: string; lede: string; open: string; close: string; shot: string; projects: Project[] }
+  work: {
+    heading: string
+    lede: string
+    open: string
+    close: string
+    shot: string
+    view: string
+    viewerClose: string
+    prev: string
+    next: string
+    projects: Project[]
+  }
   practice: {
     heading: string
     principles: { title: string; body: string }[]
@@ -206,6 +217,10 @@ const en: Content = {
     open: "Show details",
     close: "Hide details",
     shot: "Screenshot",
+    view: "View larger",
+    viewerClose: "Close",
+    prev: "Previous",
+    next: "Next",
     projects: [
       {
         name: "Yendo!",
@@ -414,6 +429,10 @@ const es: Content = {
     open: "Ver detalle",
     close: "Ocultar detalle",
     shot: "Captura",
+    view: "Ver en grande",
+    viewerClose: "Cerrar",
+    prev: "Anterior",
+    next: "Siguiente",
     projects: [
       {
         name: "Yendo!",

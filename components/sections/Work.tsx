@@ -12,7 +12,16 @@ export default function Work({ c }: { c: Content }) {
           {c.work.lede}
         </p>
       </div>
-      <WorkList projects={c.work.projects} open={c.work.open} close={c.work.close} shot={c.work.shot} />
+      <WorkList
+        projects={c.work.projects}
+        open={c.work.open}
+        close={c.work.close}
+        shot={c.work.shot}
+        view={c.work.view}
+        viewerClose={c.work.viewerClose}
+        prev={c.work.prev}
+        next={c.work.next}
+      />
     </section>
   )
 }
