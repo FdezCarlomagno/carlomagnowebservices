@@ -76,12 +76,17 @@ export type Content = {
 }
 
 const projectImages = {
+  yendo: ["/work/yendo-1.webp", "/work/yendo-2.webp", "/work/yendo-3.webp"],
   analia: ["/work/analia-1.webp", "/work/analia-2.webp"],
   zumba: ["/work/zumba-1.webp", "/work/zumba-2.webp", "/work/zumba-3.webp"],
   countries: ["/work/countries-1.webp", "/work/countries-2.webp"],
 }
 
 const projectLinks = {
+  yendo: [
+    { label: "Live site", href: "https://yendotandil.vercel.app/" },
+    { label: "Code", href: "https://github.com/FdezCarlomagno/YendoTandil" },
+  ],
   analia: [
     { label: "Live site", href: "https://anicarlomagno.vercel.app" },
     { label: "Code", href: "https://github.com/FdezCarlomagno/anicarlomagno" },
@@ -202,6 +207,15 @@ const en: Content = {
     close: "Hide details",
     shot: "Screenshot",
     projects: [
+      {
+        name: "Yendo!",
+        summary: "Landing page for a custom travel agency in Tandil",
+        detail:
+          "Site for Yendo!, a travel agency that builds custom trips from Tandil: a hero A/B test (drawn route vs. globe), a six-step quote wizard that opens WhatsApp with the message ready, and PostHog product analytics. Live in production.",
+        stack: ["Astro", "Tailwind CSS", "TypeScript", "GSAP", "PostHog"],
+        links: projectLinks.yendo,
+        images: projectImages.yendo,
+      },
       {
         name: "Analía Carlomagno",
         summary: "Landing page and online gallery for a visual artist",
@@ -401,6 +415,18 @@ const es: Content = {
     close: "Ocultar detalle",
     shot: "Captura",
     projects: [
+      {
+        name: "Yendo!",
+        summary: "Landing page para una agencia de viajes a medida en Tandil",
+        detail:
+          "Sitio para Yendo!, agencia que arma viajes a medida desde Tandil: hero con test A/B (ruta vs. globo), cotizador en seis pasos que abre WhatsApp con el mensaje armado y analítica de producto con PostHog. En producción.",
+        stack: ["Astro", "Tailwind CSS", "TypeScript", "GSAP", "PostHog"],
+        links: projectLinks.yendo.map((l) => ({
+          ...l,
+          label: l.label === "Live site" ? "Sitio" : "Código",
+        })),
+        images: projectImages.yendo,
+      },
       {
         name: "Analía Carlomagno",
         summary: "Landing page y galería online para una artista plástica",
